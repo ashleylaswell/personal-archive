@@ -140,16 +140,83 @@
   ]
 };
   const workStyle = document.createElement('style');
-  workStyle.textContent = "\n#s9 .work-profile{max-width:850px;margin:0 auto;padding-top:20px;padding-bottom:12px}\n#s9 .work-profile h1{margin:4px 0 14px;font-size:32px}\n#s9 .work-profile .work-overview{max-width:750px;font-size:14px;line-height:1.75;margin:0 0 21px}\n#s9 .work-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 29px}\n#s9 .work-actions button,#s9 .work-actions a{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;padding:9px 13px;background:none;color:var(--ink);font-size:12px;text-decoration:none;font-weight:600;line-height:1.4}\n#s9 .work-actions .primary{background:#29343d;color:#c5e2f6;border-color:#46545e}\n#s9 .work-actions a:hover,#s9 .work-actions button:hover{border-color:var(--accent)}\n#s9 .work-section{border-top:1px solid var(--line);padding-top:23px;margin-top:25px}\n#s9 .work-section h2{font-size:21px;margin:0 0 12px}\n#s9 .work-row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:13px;padding:16px 0;border-bottom:1px solid var(--line)}\n#s9 .work-row:last-child{border-bottom:0;padding-bottom:3px}\n#s9 .work-icon{background:#24282c;color:var(--muted);border:1px solid var(--line);border-radius:8px;width:40px;height:40px;display:grid;place-items:center}\n#s9 .work-icon svg{width:20px;height:20px}\n#s9 .work-profile h3{font-size:16px;font-weight:650;line-height:1.35;margin:0 0 4px;min-height:0;letter-spacing:-.15px}\n#s9 .work-org{font-size:13px;color:var(--ink)}\n#s9 .work-date{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}\n#s9 .work-profile .work-desc{margin:7px 0 0;font-size:13px;line-height:1.65;max-width:none}\n#s9 .work-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}\n#s9 .work-skillgroup h3{margin:3px 0 9px;font-size:13px}\n#s9 .work-chips{display:flex;flex-wrap:wrap;gap:6px}\n#s9 .work-chip{background:#24282c;color:var(--ink);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:6px 9px}\n@media(max-width:500px){#s9 .work-skills{grid-template-columns:1fr}#s9 .work-profile h1{font-size:28px}#s9 .work-row{gap:11px}}\n";
+  workStyle.textContent = "\n#s9 .work-profile{max-width:850px;margin:0 auto;padding-top:20px;padding-bottom:12px}\n#s9 .work-profile h1{margin:4px 0 14px;font-size:32px}\n#s9 .work-profile .work-overview{max-width:750px;font-size:14px;line-height:1.75;margin:0 0 21px}\n#s9 .work-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 29px}\n#s9 .work-actions button,#s9 .work-actions a{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;padding:9px 13px;background:none;color:var(--ink);font-size:12px;text-decoration:none;font-weight:600;line-height:1.4}\n#s9 .work-actions .primary{background:#29343d;color:#c5e2f6;border-color:#46545e}\n#s9 .work-actions a:hover,#s9 .work-actions button:hover{border-color:var(--accent)}\n#s9 .work-section{border-top:1px solid var(--line);padding-top:23px;margin-top:25px}\n#s9 .work-section h2{font-size:21px;margin:0 0 12px}\n#s9 .work-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:13px;padding:16px 0;border-bottom:1px solid var(--line)}\n#s9 .work-row:last-child{border-bottom:0;padding-bottom:3px}\n#s9 .work-icon{background:#24282c;color:var(--muted);border:1px solid var(--line);border-radius:8px;width:52px;height:52px;display:grid;place-items:center}\n#s9 .work-icon svg{width:20px;height:20px}\n#s9 .work-brand{position:relative;overflow:hidden;font-size:13px;font-weight:650;letter-spacing:.3px}\n#s9 .work-brand img{display:none;width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box}\n#s9 .work-brand.has-logo{background:#fff;border-color:#e1e4e6}\n#s9 .work-brand.has-logo.work-brand-dark{background:#24282c;border-color:var(--line)}\n#s9 .work-brand.has-logo img{display:block}\n#s9 .work-brand.has-logo span{display:none}\n#s9 .work-org-link{color:inherit;text-decoration:none}\n#s9 .work-org-link:hover{text-decoration:underline;color:var(--accent)}\n#s9 .work-profile h3{font-size:16px;font-weight:650;line-height:1.35;margin:0 0 4px;min-height:0;letter-spacing:-.15px}\n#s9 .work-org{font-size:13px;color:var(--ink)}\n#s9 .work-date{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}\n#s9 .work-profile .work-desc{margin:7px 0 0;font-size:13px;line-height:1.65;max-width:none}\n#s9 .work-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}\n#s9 .work-skillgroup h3{margin:3px 0 9px;font-size:13px}\n#s9 .work-chips{display:flex;flex-wrap:wrap;gap:6px}\n#s9 .work-chip{background:#24282c;color:var(--ink);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:6px 9px}\n@media(max-width:500px){#s9 .work-skills{grid-template-columns:1fr}#s9 .work-profile h1{font-size:28px}#s9 .work-row{gap:11px}}\n";
   root.appendChild(workStyle);
   const workIcon = kind => kind==='education'
     ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v6c4 3 8 3 12 0v-6M22 9v7"/></svg>'
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"/></svg>';
+  // Brand images are sourced from organization sites or identified profile/logo listings.
+  const workBrands = {
+  "Gallagher Way": [
+    "GW",
+    "https://img.partyslate.com/companies/18368/brand-image-d6f43b1f-968f-42a1-a999-749c57ba59ff.jpg?tr=w-96",
+    "https://www.gallagherway.com/"
+  ],
+  "Chicago Cubs": [
+    "CC",
+    "https://www.neweracap.com/cdn/shop/collections/CC2022_PrimaryClubMark.png?v=1647628893&width=700",
+    "https://www.mlb.com/cubs"
+  ],
+  "Chicago Health Foods": [
+    "CHF",
+    "https://cdn.shopify.com/s/files/1/0999/0888/files/CH_logo_No_Address_Resized.png?v=1516990832",
+    "https://chicagohealthfoods.com/"
+  ],
+  "Jack Frost Holiday Pop-Up": [
+    "JF",
+    "https://irp.cdn-website.com/65da76b7/dms3rep/multi/opt/JACK-FROST-008200f2-b993c5a5-e744508e-533w.png",
+    "https://www.welcometojacks.com/",
+    "dark"
+  ],
+  "Instawork": [
+    "IW",
+    "https://images.seeklogo.com/logo-png/58/1/instawork-logo-png_seeklogo-589412.png",
+    "https://www.instawork.com/"
+  ],
+  "Rehab Medical": [
+    "RM",
+    "https://m.bbb.org/prod/ProfileImages/91941d00-2394-4b74-b03d-d7e73b0fde93.jpeg",
+    "https://www.rehabmedical.com/"
+  ],
+  "Materials Data Management": [
+    "MDM",
+    "",
+    "https://mdmi.com/"
+  ],
+  "E-gineering": [
+    "EG",
+    "https://www.workandlearnindiana.com/images/organizations/10248-1735848147.png",
+    "https://www.e-gineering.com/"
+  ],
+  "Jancoa": [
+    "J",
+    "https://m.bbb.org/prod/ProfileImages/2025/ff9b42c5-0750-4694-86c5-3f5a154891e3.png",
+    "https://jancoa.com/"
+  ],
+  "Ivy Tech Community College": [
+    "IT",
+    "https://www.ivytech.edu/media/dumcd2ld/ivy-icon.png",
+    "https://www.ivytech.edu/"
+  ],
+  "42 Silicon Valley": [
+    "42",
+    "https://images.seeklogo.com/logo-png/48/1/42-silicon-valley-logo-png_seeklogo-486019.png",
+    ""
+  ]
+};
+  function brandTile(name){
+    const [initials,src,site,tone]=workBrands[name]||[name.slice(0,2).toUpperCase(),"",""];
+    return '<div class="work-icon work-brand'+(tone==="dark"?' work-brand-dark':'')+'" aria-hidden="true"><span>'+esc(initials)+'</span>'+(src?'<img alt="" decoding="async" referrerpolicy="no-referrer" src="'+esc(src)+'" onload="this.parentElement.classList.add(\'has-logo\')" onerror="this.remove()">':'')+'</div>';
+  }
+  function brandName(name){
+    const site=workBrands[name]?.[2];
+    return site?'<a class="work-org-link" href="'+esc(site)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>':esc(name);
+  }
   function workPage(){
     const overview=workData.overview;
     const resume=safeURL(profile.resume);
     const actions=resume ? '<a class="primary" href="'+esc(resume)+'" target="_blank" rel="noopener noreferrer">View résumé ↗</a>' : '<button class="primary" data-resume-download>Download résumé</button>';
-    detail.innerHTML='<article class="work-profile"><h1>Work &amp; résumé</h1><p class="work-overview">'+esc(overview)+'</p><div class="work-actions">'+actions+workData.links.map(([label,url])=>'<a href="'+esc(url)+'" '+(url.startsWith('https:')?'target="_blank" rel="noopener noreferrer"':'')+'>'+esc(label)+(url.startsWith('https:')?' ↗':'')+'</a>').join('')+'</div><section class="work-section"><h2>Experience</h2>'+workData.jobs.map(([role,org,location,date,desc])=>'<div class="work-row"><div class="work-icon">'+workIcon('job')+'</div><div><h3>'+esc(role)+'</h3><div class="work-org">'+esc(org)+'</div><div class="work-date">'+esc(date)+' · '+esc(location)+'</div><p class="work-desc">'+esc(desc)+'</p></div></div>').join('')+'</section><section class="work-section"><h2>Education &amp; training</h2>'+workData.education.map(([school,degree,date])=>'<div class="work-row"><div class="work-icon">'+workIcon('education')+'</div><div><h3>'+esc(school)+'</h3><div class="work-org">'+esc(degree)+'</div><div class="work-date">'+esc(date)+'</div></div></div>').join('')+'</section></article>';
+    detail.innerHTML='<article class="work-profile"><h1>Work &amp; résumé</h1><p class="work-overview">'+esc(overview)+'</p><div class="work-actions">'+actions+workData.links.map(([label,url])=>'<a href="'+esc(url)+'" '+(url.startsWith('https:')?'target="_blank" rel="noopener noreferrer"':'')+'>'+esc(label)+(url.startsWith('https:')?' ↗':'')+'</a>').join('')+'</div><section class="work-section"><h2>Experience</h2>'+workData.jobs.map(([role,org,location,date,desc])=>'<div class="work-row">'+brandTile(org)+'<div><h3>'+esc(role)+'</h3><div class="work-org">'+brandName(org)+'</div><div class="work-date">'+esc(date)+' · '+esc(location)+'</div><p class="work-desc">'+esc(desc)+'</p></div></div>').join('')+'</section><section class="work-section"><h2>Education &amp; training</h2>'+workData.education.map(([school,degree,date])=>'<div class="work-row">'+brandTile(school)+'<div><h3>'+brandName(school)+'</h3><div class="work-org">'+esc(degree)+'</div><div class="work-date">'+esc(date)+'</div></div></div>').join('')+'</section></article>';
   }
   function downloadResume(){
     const name=profile.name||'Ashley Laswell';
