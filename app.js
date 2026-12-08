@@ -50,10 +50,10 @@
   "jobs": [
     [
       "Ice Skating Host",
-      "Gallagher Way",
+      "The Sports Facilities Companies",
       "Chicago, IL",
       "Nov 2026 – Present",
-      "Assist guests, monitor activity on the ice, communicate rink rules and support safe daily rink operations."
+      "Assist guests, monitor activity on the ice, communicate rink rules and support safe daily rink operations at Gallagher Way."
     ],
     [
       "Operations / Cleaning Crew",
@@ -92,7 +92,7 @@
     ],
     [
       "Associate Developer",
-      "Materials Data Management",
+      "MDMi (Materials Data Management, Inc.)",
       "Indianapolis, IN",
       "Mar – Aug 2023",
       "Developed database schemas and automated processes using Python and Django, cleaned and structured data, and created technical documentation."
@@ -147,11 +147,6 @@
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"/></svg>';
   // Brand images are sourced from organization sites or identified profile/logo listings.
   const workBrands = {
-  "Gallagher Way": [
-    "GW",
-    "https://img.partyslate.com/companies/18368/brand-image-d6f43b1f-968f-42a1-a999-749c57ba59ff.jpg?tr=w-96",
-    "https://www.gallagherway.com/"
-  ],
   "Chicago Cubs": [
     "CC",
     "https://www.neweracap.com/cdn/shop/collections/CC2022_PrimaryClubMark.png?v=1647628893&width=700",
@@ -178,11 +173,6 @@
     "https://m.bbb.org/prod/ProfileImages/91941d00-2394-4b74-b03d-d7e73b0fde93.jpeg",
     "https://www.rehabmedical.com/"
   ],
-  "Materials Data Management": [
-    "MDM",
-    "",
-    "https://mdmi.com/"
-  ],
   "E-gineering": [
     "EG",
     "https://www.workandlearnindiana.com/images/organizations/10248-1735848147.png",
@@ -202,6 +192,16 @@
     "42",
     "https://images.seeklogo.com/logo-png/48/1/42-silicon-valley-logo-png_seeklogo-486019.png",
     ""
+  ],
+  "The Sports Facilities Companies": [
+    "SFC",
+    "https://www.sportstravelmagazine.com/wp-content/uploads/2023/05/Sports-Facilities-Companies.jpg",
+    "https://sportsfacilities.com/"
+  ],
+  "MDMi (Materials Data Management, Inc.)": [
+    "MDMi",
+    "https://trademarks.justia.com/media/image.php?serial=99905601",
+    "https://mdmi.com/"
   ]
 };
   function brandTile(name){
