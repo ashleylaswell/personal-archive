@@ -21,7 +21,13 @@
   const videoEmbed = value => {try {const u=new URL(value); let id='';if(u.hostname==='youtu.be') id=u.pathname.split('/')[1]; else if(['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)) id=u.searchParams.get('v')||u.pathname.match(/^\/(?:shorts|embed)\/([^/]+)/)?.[1];if(/^[\w-]{11}$/.test(id||''))return 'https://www.youtube-nocookie.com/embed/'+id;if(['vimeo.com','www.vimeo.com','player.vimeo.com'].includes(u.hostname)){const v=u.pathname.match(/(?:\/video)?\/(\d+)\/?$/)?.[1];if(v)return 'https://player.vimeo.com/video/'+v;}}catch{}return '';};
   const groups = p => series.filter(s=>s.ids.includes(p.id));
   const meta = p => [p.format,...(p.topics||[]),p.date].filter(Boolean).map(esc).join(' · ');
-  const cover = (p, showFallback=true) => {const src=safeURL(p.cover);return src?`<div class="cover"><img loading="lazy" src="${esc(src)}" alt="${esc(p.coverAlt||p.title)}"></div>`:showFallback?`<div class="cover"><span class="format">${esc(p.format||'Post')}</span></div>`:'';};
+  const cover = (p, showFallback=true) => {
+    const panels=Array.isArray(p.coverPanels)?p.coverPanels.filter(panel=>safeURL(panel.src)&&Array.isArray(panel.crop)&&panel.crop.length===4&&panel.crop.every(Number.isFinite)&&Number.isFinite(panel.x)&&Number.isFinite(panel.w)&&Number.isFinite(panel.imageWidth)&&Number.isFinite(panel.imageHeight)): [];
+    if(panels.length){
+      const layers=panels.map(panel=>`<svg x="${panel.x}" y="0" width="${panel.w}" height="400" viewBox="${panel.crop.join(' ')}" preserveAspectRatio="xMidYMid slice" overflow="hidden"><image href="${esc(safeURL(panel.src))}" x="0" y="0" width="${panel.imageWidth}" height="${panel.imageHeight}"/></svg>`).join('');
+      return `<div class="cover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="${esc(p.coverAlt||p.title)}" style="width:100%;height:auto;aspect-ratio:8/5"><rect width="640" height="400" fill="#171a1d"/>${layers}</svg></div>`;
+    }
+    const src=safeURL(p.cover);return src?`<div class="cover"><img loading="lazy" src="${esc(src)}" alt="${esc(p.coverAlt||p.title)}"></div>`:showFallback?`<div class="cover"><span class="format">${esc(p.format||'Post')}</span></div>`:'';};
   const nav = (type,id='') => { const hash='#'+type+(id?'/'+encodeURIComponent(id):''); if(location.hash===hash) route();else location.hash=hash; };
   root.querySelector('.name').textContent=profile.name||'Ashley Laswell';document.title=profile.name||'Personal archive';root.querySelector('.sub').textContent=profile.subtitle||'Personal archive';root.querySelector('.intro').textContent=profile.intro||'';
   const topics = ['All topics',...new Set(posts.flatMap(p=>p.topics||[]))];
