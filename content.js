@@ -41,7 +41,49 @@ window.ARCHIVE = {
           "width": 2048,
           "height": 1110
         }
-      }
+      },
+      "coverAlt": "Three fashion reference details: white inline skates, embroidered blue denim, and iridescent tights",
+      "coverPanels": [
+        {
+          "src": "media/rollerblading-style/statement-pieces.webp",
+          "imageWidth": 2048,
+          "imageHeight": 1143,
+          "x": 0,
+          "w": 200,
+          "crop": [
+            10,
+            65,
+            172,
+            110
+          ]
+        },
+        {
+          "src": "media/rollerblading-style/statement-pieces.webp",
+          "imageWidth": 2048,
+          "imageHeight": 1143,
+          "x": 202,
+          "w": 220,
+          "crop": [
+            200,
+            920,
+            167,
+            180
+          ]
+        },
+        {
+          "src": "media/rollerblading-style/tights-and-socks.webp",
+          "imageWidth": 2048,
+          "imageHeight": 1110,
+          "x": 424,
+          "w": 216,
+          "crop": [
+            1240,
+            683,
+            372,
+            242
+          ]
+        }
+      ]
     },
     {
       "id": "on-work-curiosity-and-freedom",
