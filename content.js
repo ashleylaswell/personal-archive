@@ -2,7 +2,7 @@ window.ARCHIVE = {
   "profile": {
     "name": "Ashley Laswell",
     "subtitle": "Personal archive — Chicago, IL",
-    "intro": "Videos, things I've made, and things I find interesting.",
+    "intro": "An archive of my interests, creations, and experiences.",
     "about": "",
     "work": "",
     "resume": "",
