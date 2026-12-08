@@ -43,15 +43,174 @@
     const related=[...new Set(p.related||[])].map(id=>byId.get(id)).filter(q=>q&&q.id!==p.id);
     detail.innerHTML=`<button class="back" data-nav="collection">← Back to collection</button><div class="meta">${meta(p)}</div><h1>${esc(p.title)}</h1>${group.map(s=>`<button class="serieslabel" data-series="${esc(s.id)}">${esc(s.name)} · Part ${s.ids.indexOf(p.id)+1} of ${s.ids.length} ↗</button>`).join('')}${videoHTML||cover(p,false)}${body}${link?`<p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(p.linkLabel||'Open project / original post')} ↗</a></p>`:''}${group.map(s=>{const i=s.ids.indexOf(p.id);return `<h2 class="seriesheading">${esc(s.name)}</h2><div class="relatedrow">${[s.ids[i-1],s.ids[i+1]].filter(Boolean).map(id=>relatedCard(byId.get(id),id===s.ids[i-1]?'Previous':'Next')).join('')}</div><button class="serieslabel" data-series="${esc(s.id)}">View entire series ↗</button>`;}).join('')}${related.length?`<h2 class="seriesheading">Related entries</h2><div class="relatedrow">${related.map(q=>relatedCard(q)).join('')}</div>`:''}`;
   }
+
+  // Professional history is independent of collection content and survives editor exports.
+  const workData = {
+  "overview": "I'm based in Chicago and have experience in software development, data operations, sports and entertainment venues, customer service, and team supervision. I have an associate degree in Software Development and enjoy learning new skills, solving problems and building things.",
+  "jobs": [
+    [
+      "Ice Skating Host",
+      "Gallagher Way",
+      "Chicago, IL",
+      "Nov 2026 – Present",
+      "Assist guests, monitor activity on the ice, communicate rink rules and support safe daily rink operations."
+    ],
+    [
+      "Operations / Cleaning Crew",
+      "Chicago Cubs",
+      "Chicago, IL",
+      "Feb 2026 – Present",
+      "Support stadium operations at Wrigley Field, maintaining clean, safe and operationally ready facilities during sporting events and other activities."
+    ],
+    [
+      "Juice Bar Attendant",
+      "Chicago Health Foods",
+      "Chicago, IL",
+      "Jan 2025 – Jan 2026",
+      "Prepared smoothies, sandwiches and other food items while assisting customers in a fast-paced health food store."
+    ],
+    [
+      "Ice Skater",
+      "Jack Frost Holiday Pop-Up",
+      "Chicago, IL",
+      "Dec 2024 – Jan 2025",
+      "Skated at a seasonal attraction, assisted guests and maintained awareness of rink safety."
+    ],
+    [
+      "Event Staff / Food Runner / Busser",
+      "Instawork",
+      "Chicago, IL",
+      "2024 (temporary roles)",
+      "Supported event and hospitality operations across venues, including food service, bussing, restocking and maintaining service areas."
+    ],
+    [
+      "Data Entry Specialist",
+      "Rehab Medical",
+      "Indianapolis, IN",
+      "Apr – Jul 2024",
+      "Entered and verified patient and insurance information using Brightree, organized documentation and supported billing workflows."
+    ],
+    [
+      "Associate Developer",
+      "Materials Data Management",
+      "Indianapolis, IN",
+      "Mar – Aug 2023",
+      "Developed database schemas and automated processes using Python and Django, cleaned and structured data, and created technical documentation."
+    ],
+    [
+      "Software Developer Intern",
+      "E-gineering",
+      "Indianapolis, IN",
+      "Jun – Aug 2022",
+      "Developed and deployed a full-stack web application with a focus on frontend development, translating business requirements into functional software features."
+    ],
+    [
+      "Janitor / Working Supervisor",
+      "Jancoa",
+      "Batesville, IN",
+      "Sep 2018 – Nov 2019",
+      "Promoted to working supervisor, supported daily commercial cleaning operations and trained employees on procedures and safety standards."
+    ]
+  ],
+  "education": [
+    [
+      "Ivy Tech Community College",
+      "Associate's Degree in Software Development",
+      "Indianapolis, IN · Dec 2022"
+    ],
+    [
+      "42 Silicon Valley",
+      "Software Engineering Bootcamp",
+      "Jan 2020"
+    ]
+  ],
+  "skills": [
+    [
+      "Software development",
+      [
+        "Python",
+        "Django",
+        "SQL",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Database design"
+      ]
+    ],
+    [
+      "Data & administration",
+      [
+        "Data verification",
+        "Data cleaning",
+        "Brightree",
+        "Microsoft Office",
+        "Technical documentation",
+        "Automation"
+      ]
+    ],
+    [
+      "Operations & hospitality",
+      [
+        "Event support",
+        "Stadium operations",
+        "Customer service",
+        "Food service",
+        "Sanitation",
+        "Rink safety"
+      ]
+    ],
+    [
+      "Leadership",
+      [
+        "Employee training",
+        "Team supervision",
+        "Team collaboration"
+      ]
+    ]
+  ],
+  "links": [
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/in/ashleylaswell"
+    ],
+    [
+      "GitHub",
+      "https://github.com/ashleylaswell"
+    ],
+    [
+      "Contact",
+      "mailto:ashleylaswell@gmail.com"
+    ]
+  ]
+};
+  const workStyle = document.createElement('style');
+  workStyle.textContent = "\n#s9 .work-profile{max-width:850px;margin:0 auto;padding-bottom:12px}\n#s9 .work-profile h1{margin:4px 0 14px;font-size:32px}\n#s9 .work-profile .work-overview{max-width:750px;font-size:14px;line-height:1.75;margin:0 0 21px}\n#s9 .work-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 29px}\n#s9 .work-actions button,#s9 .work-actions a{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;padding:9px 13px;background:none;color:var(--ink);font-size:12px;text-decoration:none;font-weight:600;line-height:1.4}\n#s9 .work-actions .primary{background:#29343d;color:#c5e2f6;border-color:#46545e}\n#s9 .work-actions a:hover,#s9 .work-actions button:hover{border-color:var(--accent)}\n#s9 .work-section{border-top:1px solid var(--line);padding-top:23px;margin-top:25px}\n#s9 .work-section h2{font-size:21px;margin:0 0 12px}\n#s9 .work-row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:13px;padding:16px 0;border-bottom:1px solid var(--line)}\n#s9 .work-row:last-child{border-bottom:0;padding-bottom:3px}\n#s9 .work-icon{background:#24282c;color:var(--muted);border:1px solid var(--line);border-radius:8px;width:40px;height:40px;display:grid;place-items:center}\n#s9 .work-icon svg{width:20px;height:20px}\n#s9 .work-profile h3{font-size:16px;font-weight:650;line-height:1.35;margin:0 0 4px;min-height:0;letter-spacing:-.15px}\n#s9 .work-org{font-size:13px;color:var(--ink)}\n#s9 .work-date{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}\n#s9 .work-profile .work-desc{margin:7px 0 0;font-size:13px;line-height:1.65;max-width:none}\n#s9 .work-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}\n#s9 .work-skillgroup h3{margin:3px 0 9px;font-size:13px}\n#s9 .work-chips{display:flex;flex-wrap:wrap;gap:6px}\n#s9 .work-chip{background:#24282c;color:var(--ink);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:6px 9px}\n@media(max-width:500px){#s9 .work-skills{grid-template-columns:1fr}#s9 .work-profile h1{font-size:28px}#s9 .work-row{gap:11px}}\n";
+  root.appendChild(workStyle);
+  const workIcon = kind => kind==='education'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v6c4 3 8 3 12 0v-6M22 9v7"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"/></svg>';
+  function workPage(){
+    const overview=profile.work||workData.overview;
+    const resume=safeURL(profile.resume);
+    const actions=resume ? '<a class="primary" href="'+esc(resume)+'" target="_blank" rel="noopener noreferrer">View résumé ↗</a>' : '<button class="primary" data-resume-download>Download résumé</button>';
+    detail.innerHTML='<article class="work-profile"><h1>Work &amp; résumé</h1><p class="work-overview">'+esc(overview)+'</p><div class="work-actions">'+actions+workData.links.map(([label,url])=>'<a href="'+esc(url)+'" '+(url.startsWith('https:')?'target="_blank" rel="noopener noreferrer"':'')+'>'+esc(label)+(url.startsWith('https:')?' ↗':'')+'</a>').join('')+'</div><section class="work-section"><h2>Experience</h2>'+workData.jobs.map(([role,org,location,date,desc])=>'<div class="work-row"><div class="work-icon">'+workIcon('job')+'</div><div><h3>'+esc(role)+'</h3><div class="work-org">'+esc(org)+'</div><div class="work-date">'+esc(date)+' · '+esc(location)+'</div><p class="work-desc">'+esc(desc)+'</p></div></div>').join('')+'</section><section class="work-section"><h2>Education &amp; training</h2>'+workData.education.map(([school,degree,date])=>'<div class="work-row"><div class="work-icon">'+workIcon('education')+'</div><div><h3>'+esc(school)+'</h3><div class="work-org">'+esc(degree)+'</div><div class="work-date">'+esc(date)+'</div></div></div>').join('')+'</section><section class="work-section"><h2>Skills</h2><div class="work-skills">'+workData.skills.map(([name,items])=>'<div class="work-skillgroup"><h3>'+esc(name)+'</h3><div class="work-chips">'+items.map(s=>'<span class="work-chip">'+esc(s)+'</span>').join('')+'</div></div>').join('')+'</div></section></article>';
+  }
+  function downloadResume(){
+    const name=profile.name||'Ashley Laswell';
+    const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(name)+' — Résumé</title><style>body{font:14px/1.45 Arial,sans-serif;color:#171717;max-width:760px;margin:36px auto;padding:0 24px}h1{font-size:30px;margin:0 0 5px}h2{font-size:17px;border-bottom:1px solid #aaa;padding-bottom:5px;margin:22px 0 10px}h3{font-size:14px;margin:0 0 3px}p{margin:5px 0 10px}.date{color:#444;font-size:12px}.item{break-inside:avoid;margin:0 0 12px}a{color:#222}button{padding:8px 14px;margin-bottom:18px;cursor:pointer}@page{margin:14mm}@media print{body{margin:0;padding:0;max-width:none;font-size:11px}button{display:none}h1{font-size:24px}h2{font-size:14px;margin:15px 0 8px}h3{font-size:12px}.item{margin-bottom:8px}p{margin:3px 0 6px}.date{font-size:10px}}</style><body><button onclick="window.print()">Print / save as PDF</button><h1>'+esc(name)+'</h1><div>Chicago, IL · <a href="mailto:ashleylaswell@gmail.com">ashleylaswell@gmail.com</a> · <a href="https://www.linkedin.com/in/ashleylaswell">LinkedIn</a> · <a href="https://github.com/ashleylaswell">GitHub</a></div><h2>Professional background</h2><p>'+esc(profile.work||workData.overview)+'</p><h2>Experience</h2>'+workData.jobs.map(([role,org,location,date,desc])=>'<div class="item"><h3>'+esc(role)+' — '+esc(org)+'</h3><div class="date">'+esc(date)+' · '+esc(location)+'</div><p>'+esc(desc)+'</p></div>').join('')+'<h2>Education &amp; training</h2>'+workData.education.map(([school,degree,date])=>'<div class="item"><h3>'+esc(school)+'</h3><div>'+esc(degree)+' · '+esc(date)+'</div></div>').join('')+'<h2>Skills</h2>'+workData.skills.map(([group,items])=>'<p><strong>'+esc(group)+':</strong> '+esc(items.join(', '))+'</p>').join('')+'</body></html>';
+    const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='Ashley-Laswell-Resume.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+
   function route(){
     let [type,id]=location.hash.slice(1).split('/');try{id=decodeURIComponent(id||'')}catch{id=''};if(!['collection','series','about','work','post'].includes(type))type='collection';
     collection.hidden=type!=='collection';detail.hidden=!collection.hidden;root.querySelectorAll('nav button').forEach(b=>{const a=b.dataset.nav===(type==='post'?'collection':type);b.classList.toggle('active',a);b.setAttribute('aria-current',a?'page':'false');});
     if(type==='collection')render();
     if(type==='about')detail.innerHTML=`<h1>About</h1><p class="article-body">${esc(profile.about||'More to come.')}</p>`;
-    if(type==='work')detail.innerHTML=`<h1>Work & résumé</h1><p class="article-body">${esc(profile.work||'More to come.')}</p>${safeURL(profile.resume)?`<p><a href="${esc(safeURL(profile.resume))}" target="_blank" rel="noopener noreferrer">View résumé ↗</a></p>`:''}${profile.contact?`<p>${esc(profile.contact)}</p>`:''}`;
+    if(type==='work')workPage();
     if(type==='series'){const s=bySeries.get(id);detail.innerHTML=s?`<button class="back" data-nav="series">← All series</button><h1>${esc(s.name)}</h1><p>${esc(s.description||'')}</p><div class="serieslist">${s.ids.map((pid,i)=>`<button class="seriescard" data-post="${esc(pid)}"><small>Part ${i+1} · ${meta(byId.get(pid))}</small><strong>${esc(byId.get(pid).title)}</strong><p>${esc(byId.get(pid).summary||'')}</p></button>`).join('')}</div>`:`<h1>Series</h1><p>Follow an interest or project as it develops over time.</p><div class="serieslist">${series.map(seriesCard).join('')}</div>${series.length?'':'<p>No series yet.</p>'}`;}
     if(type==='post'){const p=byId.get(id);if(p)postPage(p);else detail.innerHTML='<h1>Entry not found</h1><button class="back" data-nav="collection">Back to collection</button>';}
   }
-  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.nav)nav(b.dataset.nav);else if(b.dataset.topic){topic=b.dataset.topic;medium='All';render();}else if(b.dataset.medium){medium=b.dataset.medium;render();}else if(b.dataset.series)nav('series',b.dataset.series);else if(b.dataset.post)nav('post',b.dataset.post);else if(b.classList.contains('random')){const a=visible();if(a.length)nav('post',a[Math.floor(Math.random()*a.length)].id);}});
+  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-resume-download'))downloadResume();else if(b.dataset.nav)nav(b.dataset.nav);else if(b.dataset.topic){topic=b.dataset.topic;medium='All';render();}else if(b.dataset.medium){medium=b.dataset.medium;render();}else if(b.dataset.series)nav('series',b.dataset.series);else if(b.dataset.post)nav('post',b.dataset.post);else if(b.classList.contains('random')){const a=visible();if(a.length)nav('post',a[Math.floor(Math.random()*a.length)].id);}});
   addEventListener('hashchange',()=>{route();window.scrollTo(0,0);});route();
 })();
