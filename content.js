@@ -29,6 +29,106 @@ window.ARCHIVE = {
         "Each experience gives me a different perspective that I can bring into the next one.",
         "I want to leave room for things I haven't discovered yet."
       ]
+    },
+    {
+      "id": "trial-of-wishes",
+      "title": "Trial of Wishes",
+      "format": "Projects",
+      "date": "2022",
+      "topics": [
+        "Game Development"
+      ],
+      "summary": "A story-driven 2D platformer about three wishes that don't quite come true as intended.",
+      "cover": "https://i.ytimg.com/vi/EZBuChvNRMI/hqdefault.jpg",
+      "coverAlt": "Trial of Wishes original trailer thumbnail",
+      "video": "https://www.youtube.com/watch?v=EZBuChvNRMI",
+      "links": [
+        {
+          "label": "Download game",
+          "url": "https://ashleylaswell.itch.io/trial-of-wishes"
+        },
+        {
+          "label": "Source code",
+          "url": "https://github.com/ashleylaswell/trial-of-wishes"
+        }
+      ],
+      "platforms": "Unity · C# · Windows and macOS",
+      "projectSections": [
+        {
+          "title": "Making a wish",
+          "paragraphs": [
+            "A girl sitting at her desk in school makes a wish that her crush would notice her. Suddenly, she's transported into a magical world where monsters start noticing her as well.",
+            "Each wish sends her through a different trial, turning familiar places from her everyday life into dreamlike environments where she must fight monsters and use magic."
+          ],
+          "quote": {
+            "text": "I want the game to feel magical like when you have a crush for the first time.",
+            "source": "From my original game design notes, 2022"
+          }
+        },
+        {
+          "title": "The original concept",
+          "trials": [
+            {
+              "label": "TRIAL 01 — The bridge",
+              "wish": "I wish my crush would notice me.",
+              "description": "Her wish attracts the attention of monsters."
+            },
+            {
+              "label": "TRIAL 02 — The school hallway",
+              "wish": "I wish I was prettier.",
+              "description": "She encounters strange-looking creatures."
+            },
+            {
+              "label": "TRIAL 03 — The school dance",
+              "wish": "I wish I was braver.",
+              "description": "A final trial against a powerful enemy. This level was never completed."
+            }
+          ]
+        },
+        {
+          "title": "Creating my first game",
+          "paragraphs": [
+            "In 2022, my academic advisor recommended that I take an introductory game development class at Ivy Tech Community College.",
+            "For our final project, we had four weeks to develop a game. We were originally supposed to work in groups of three, but one of our group members never showed up, so it ended up being just two of us.",
+            "My project partner and I explored several ideas involving wishes going wrong before deciding to create a game about a girl with a crush.",
+            "She created most of the artwork, while I created the artwork for the main character and handled nearly all of the programming and implementation."
+          ]
+        },
+        {
+          "title": "From an idea to something playable",
+          "paragraphs": [
+            "One of the things that surprised me most about game development was how many problems you can't anticipate when you're coming up with an idea.",
+            "Even a relatively simple game requires you to think about how the artwork, animations, physics, music, controls, enemies, storytelling and all the other little pieces interact with each other.",
+            "We didn't have enough time to finish our third level, but we were able to put together a playable game.",
+            "It taught me a lot about working on a creative project with another person, and it gave me a much greater appreciation for how much work goes into making games."
+          ]
+        }
+      ],
+      "systems": [
+        {
+          "title": "Game mechanics",
+          "description": "Movement, jumping and spell casting"
+        },
+        {
+          "title": "Enemy systems",
+          "description": "Enemy behaviors, spawning and collisions"
+        },
+        {
+          "title": "World design",
+          "description": "Parallax backgrounds, portals and scene transitions"
+        },
+        {
+          "title": "Game interface",
+          "description": "Health, scoring, menus and pause controls"
+        }
+      ],
+      "tools": [
+        "Unity",
+        "C#",
+        "Aseprite",
+        "Procreate"
+      ],
+      "related": []
     }
   ],
   "series": []
