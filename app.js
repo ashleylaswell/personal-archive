@@ -46,7 +46,7 @@
 
   // Professional history is independent of collection content and survives editor exports.
   const workData = {
-  "overview": "I’m interested in working with people who care about what they’re building. I bring a combination of technical knowledge, hands-on experience and a genuine interest in making things work better. I enjoy taking initiative, solving problems and seeing ideas through.",
+  "overview": "I’m interested in working with people who care about what they’re building. I enjoy drawing on my diverse experiences to bring fresh perspectives, make connections across different fields, and find better ways of doing things. I enjoy taking initiative, solving problems and seeing ideas through.",
   "jobs": [
     [
       "Ice Skating Host",
