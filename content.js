@@ -21,7 +21,27 @@ window.ARCHIVE = {
       ],
       "summary": "A starting point for exploring how I move, what I wear, and how I want to express myself on rollerblades.",
       "body": "### Why I want my own style\n\nI've spent a lot of time learning how to skate, but lately I've been wondering what I actually want to do with that ability.\n\nWorking as an ice skater, spending time on rollerblades, and going to roller rinks have exposed me to very different kinds of skating. I eventually got a pair of quad skates because I wanted to experience another way of skating myself.\n\nBetween going to skating meetups and watching the videos other skaters post on Instagram, I've become interested in what makes someone enjoyable to watch. It isn't always the difficulty of what they're doing. Sometimes it's the way they move, the way they skate to music, or the way they present themselves.\n\n### How I move\n\nWhen I go rollerblading, I often find myself doing the same movements over and over again. I could spend more time learning tricks, but I don't necessarily know which tricks I want to learn or how I want to put them together.\n\nI think there's a difference between becoming a better skater and developing a style of your own. I'm interested in exploring that difference. I'd like to see what happens when I start bringing my other interests into skating, rather than treating it as a skill I'm trying to improve in isolation.\n\n### What I wear\n\nI've already started exploring one part of this: the clothes I want to wear while rollerblading. I collected pictures of clothing I liked and organized them into three boards: statement pieces, basics, and tights and socks. I numbered the pieces so I could experiment with different combinations.\n\nThese aren't clothes I own or outfits I've actually worn. The idea is to use them as inspiration, then look for similar pieces while thrifting and see what I can put together.\n\n[board:Statement pieces|References 01–43]\n\n[board:Basics|References 44–63]\n\n[board:Tights and socks|References 64–70]\n\n[board-note] Original inspiration boards, with my reference numbers preserved. The images within the boards come from third-party fashion and product sources; these are references, not my own photographs.\n\n### Bringing it together\n\nEventually I'd like to make videos that combine the clothing, music and movements I'm interested in. But I don't want to decide what my skating is supposed to look like before I've explored those things.\n\nThis is where I'm starting. I want to see how my style develops as I experiment with different ideas, learn new movements and find pieces I enjoy wearing.",
-      "related": []
+      "related": [],
+      "boards": {
+        "Statement pieces": {
+          "src": "media/rollerblading-style/statement-pieces.webp",
+          "alt": "Statement pieces inspiration board, numbered references 01–43",
+          "width": 2048,
+          "height": 1143
+        },
+        "Basics": {
+          "src": "media/rollerblading-style/basics.webp",
+          "alt": "Basics inspiration board, numbered references 44–63",
+          "width": 2048,
+          "height": 1129
+        },
+        "Tights and socks": {
+          "src": "media/rollerblading-style/tights-and-socks.webp",
+          "alt": "Tights and socks inspiration board, numbered references 64–70",
+          "width": 2048,
+          "height": 1110
+        }
+      }
     },
     {
       "id": "on-work-curiosity-and-freedom",
