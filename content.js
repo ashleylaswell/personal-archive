@@ -104,7 +104,8 @@ window.ARCHIVE = {
         "I want to be someone who can introduce other people to things they might not have discovered on their own.",
         "Each experience gives me a different perspective that I can bring into the next one.",
         "I want to leave room for things I haven't discovered yet."
-      ]
+      ],
+      "pinned": true
     },
     {
       "id": "trial-of-wishes",
