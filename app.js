@@ -36,9 +36,19 @@
   }
   const seriesCard = s=>`<button class="seriescard" data-series="${esc(s.id)}"><small>${s.ids.length} ${s.ids.length===1?'entry':'entries'}</small><strong>${esc(s.name)}</strong><p>${esc(s.description||'')}</p></button>`;
   const relatedCard = (p,label='')=>`<button class="related" data-post="${esc(p.id)}"><small>${esc(label||p.format)}</small><strong>${esc(p.title)}</strong><small>${esc(p.date||'')}</small></button>`;
+  const readingStyle=document.createElement('style');
+  readingStyle.textContent='#s9 .reading-body{max-width:680px;margin:26px 0 36px}#s9 .reading-body p{font-size:16px;line-height:1.8;color:var(--ink);margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere}#s9 .reading-body h2{font-size:22px;letter-spacing:-.35px;line-height:1.4;margin:34px 0 14px;color:var(--ink)}@media(max-width:500px){#s9 .reading-body p{font-size:15px;line-height:1.75}#s9 .reading-body h2{font-size:20px}}';
+  root.appendChild(readingStyle);
   function postPage(p){
     const group=groups(p), embed=videoEmbed(p.video), video=safeURL(p.video), link=safeURL(p.link);
-    const body=`<p class="article-body">${esc(p.body||p.summary||'')}</p>`;
+    const source=p.body||p.summary||'';
+    const inline=value=>esc(value).replace(/\*([^*\n]+)\*/g,'<em>$1</em>');
+    const body=p.format==='Writing'
+      ? '<div class="reading-body">'+source.trim().split(/\r?\n\s*\r?\n/).filter(Boolean).map(block=>{
+          const heading=block.match(/^#{2,3}\s+([^\n]+)$/);
+          return heading?'<h2>'+inline(heading[1])+'</h2>':'<p>'+inline(block)+'</p>';
+        }).join('')+'</div>'
+      : `<p class="article-body">${esc(source)}</p>`;
     const videoHTML=embed?`<iframe class="video-frame" title="${esc(p.title)}" src="${esc(embed)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:video&&/\.(mp4|webm|ogg)(?:\?|$)/i.test(video)?`<video controls playsinline preload="metadata" ${safeURL(p.cover)?'poster="'+esc(safeURL(p.cover))+'"':''} src="${esc(video)}"></video>`:video?`<p><a href="${esc(video)}" target="_blank" rel="noopener noreferrer">Watch video</a></p>`:'';
     const related=[...new Set(p.related||[])].map(id=>byId.get(id)).filter(q=>q&&q.id!==p.id);
     detail.innerHTML=`<button class="back" data-nav="collection">← Back to collection</button><div class="meta">${meta(p)}</div><h1>${esc(p.title)}</h1>${group.map(s=>`<button class="serieslabel" data-series="${esc(s.id)}">${esc(s.name)} · Part ${s.ids.indexOf(p.id)+1} of ${s.ids.length} ↗</button>`).join('')}${videoHTML||cover(p,false)}${body}${link?`<p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(p.linkLabel||'Open project / original post')} ↗</a></p>`:''}${group.map(s=>{const i=s.ids.indexOf(p.id);return `<h2 class="seriesheading">${esc(s.name)}</h2><div class="relatedrow">${[s.ids[i-1],s.ids[i+1]].filter(Boolean).map(id=>relatedCard(byId.get(id),id===s.ids[i-1]?'Previous':'Next')).join('')}</div><button class="serieslabel" data-series="${esc(s.id)}">View entire series ↗</button>`;}).join('')}${related.length?`<h2 class="seriesheading">Related entries</h2><div class="relatedrow">${related.map(q=>relatedCard(q)).join('')}</div>`:''}`;
