@@ -11,7 +11,7 @@ window.ARCHIVE = {
   "posts": [
     {
       "id": "on-work-curiosity-and-freedom",
-      "title": "On Work, Curiosity, and Freedom",
+      "title": "How Do You Choose a Life You Haven't Experienced?",
       "format": "Writing",
       "date": "2026-12-08",
       "topics": [
