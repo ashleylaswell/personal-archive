@@ -28,7 +28,8 @@
       return `<div class="cover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="${esc(p.coverAlt||p.title)}" style="width:100%;height:auto;aspect-ratio:8/5"><rect width="640" height="400" fill="#171a1d"/>${layers}</svg></div>`;
     }
     const src=safeURL(p.cover);return src?`<div class="cover"><img loading="lazy" src="${esc(src)}" alt="${esc(p.coverAlt||p.title)}"></div>`:showFallback?`<div class="cover"><span class="format">${esc(p.format||'Post')}</span></div>`:'';};
-  const nav = (type,id='') => { const hash='#'+type+(id?'/'+encodeURIComponent(id):''); if(location.hash===hash) route();else location.hash=hash; };
+  const standalonePage = p => /^media\/[\w.-]+\.html$/.test(p?.page||'') ? p.page : '';
+  const nav = (type,id='') => { const page=type==='post'?standalonePage(byId.get(id)):''; if(page){location.assign(page);return;} const hash='#'+type+(id?'/'+encodeURIComponent(id):''); if(location.hash===hash) route();else location.hash=hash; };
   root.querySelector('.name').textContent=profile.name||'Ashley Laswell';document.title=profile.name||'Personal archive';root.querySelector('.sub').textContent=profile.subtitle||'Personal archive';root.querySelector('.intro').textContent=profile.intro||'';
   const topics = ['All topics',...new Set(posts.flatMap(p=>p.topics||[]))];
   const visible = () => posts.filter(p=>(topic==='All topics'||(p.topics||[]).includes(topic))&&(medium==='All'||p.format===medium)).sort((a,b)=>Number(Boolean(b.pinned))-Number(Boolean(a.pinned))||(b.date||'').localeCompare(a.date||''));
@@ -97,6 +98,7 @@
     detail.innerHTML='<button class="back" data-nav="collection">← Back to collection</button><article class="project-page"><div class="meta">'+meta(p)+'</div><h1>'+esc(p.title)+'</h1><p class="project-deck">'+esc(p.summary||'')+'</p>'+trailer+'<div class="project-actions">'+actions+'</div><div class="project-platforms">'+esc(p.platforms||'')+'</div><div class="project-content">'+sections+'<section class="project-development"><h2>Behind the development</h2><div class="project-systems">'+systems+'</div><div class="project-tools">'+tags+'</div></section></div></article>'+group.map(g=>'<button class="serieslabel" data-series="'+esc(g.id)+'">'+esc(g.name)+' · Part '+(g.ids.indexOf(p.id)+1)+' of '+g.ids.length+' ↗</button>').join('')+(related.length?'<h2 class="seriesheading">Related entries</h2><div class="relatedrow">'+related.map(q=>relatedCard(q)).join('')+'</div>':'');
   }
   function postPage(p){
+    const page=standalonePage(p);if(page){location.replace(page);return;}
     if(p.format==='Writing'){writingPage(p);return;}
     if(p.format==='Projects'&&Array.isArray(p.projectSections)){projectPage(p);return;}
     const group=groups(p), embed=videoEmbed(p.video), video=safeURL(p.video), link=safeURL(p.link);

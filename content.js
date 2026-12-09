@@ -236,6 +236,21 @@ window.ARCHIVE = {
         "Procreate"
       ],
       "related": []
+    },
+    {
+      "id": "my-year",
+      "title": "My Year",
+      "format": "Projects",
+      "date": "2025-12-26",
+      "topics": [
+        "Software development",
+        "Time management"
+      ],
+      "summary": "An interactive year-at-a-glance calendar inspired by the Big Ass Calendar, with tools for organizing daily tasks and working toward long-term goals.",
+      "cover": "media/my-year-cover.png",
+      "coverAlt": "My Year annual calendar with illustrative example tasks and progress shading.",
+      "page": "media/my-year.html",
+      "related": []
     }
   ],
   "series": [
