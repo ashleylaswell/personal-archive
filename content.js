@@ -229,6 +229,20 @@ window.ARCHIVE = {
       "cover": "media/woodburned-family-portrait.jpg",
       "coverAlt": "Woodburned group portrait on a wooden panel framed by colorful decorative lights.",
       "related": []
+    },
+    {
+      "id": "naturalistic-observation",
+      "title": "Naturalistic Observation",
+      "format": "Videos",
+      "date": "2015",
+      "topics": [
+        "Psychology"
+      ],
+      "summary": "For an AP Psychology project, my brother and I approached strangers, pretended to forget what we were looking for, and stood silently to see how they would react.",
+      "cover": "https://i.ytimg.com/vi/q5EDaT23f3Y/hqdefault.jpg",
+      "coverAlt": "Original YouTube thumbnail for Naturalistic Observation.",
+      "video": "https://youtu.be/q5EDaT23f3Y",
+      "related": []
     }
   ],
   "series": [
