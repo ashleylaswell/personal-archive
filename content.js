@@ -234,7 +234,7 @@ window.ARCHIVE = {
       "id": "naturalistic-observation",
       "title": "Naturalistic Observation",
       "format": "Videos",
-      "date": "2015",
+      "date": "2015-08-24",
       "topics": [
         "Psychology"
       ],
