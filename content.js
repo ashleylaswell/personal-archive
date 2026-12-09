@@ -212,11 +212,10 @@ window.ARCHIVE = {
         "Time management"
       ],
       "summary": "An interactive year-at-a-glance calendar inspired by the Big Ass Calendar, with tools for organizing daily tasks and working toward long-term goals.",
-      "cover": "media/my-year-build-mode.png",
-      "coverAlt": "Original My Year Build Mode showing Big Moves and the Build Sessions scheduler",
+      "cover": "media/my-year-cover.png",
+      "coverAlt": "My Year annual calendar with illustrative example tasks and progress shading.",
       "page": "media/my-year.html",
-      "related": [],
-      "coverFit": "contain"
+      "related": []
     },
     {
       "id": "woodburned-family-portrait",
