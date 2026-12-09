@@ -254,6 +254,19 @@ window.ARCHIVE = {
       "coverAlt": "My Year annual calendar with illustrative example tasks and progress shading.",
       "page": "media/my-year.html",
       "related": []
+    },
+    {
+      "id": "woodburned-family-portrait",
+      "title": "Woodburned Family Portrait",
+      "format": "Photos",
+      "date": "2021-04-03",
+      "topics": [
+        "Woodburning"
+      ],
+      "summary": "A woodburned portrait I made as a surprise gift for one of the family members in the photo.",
+      "cover": "media/woodburned-family-portrait.jpg",
+      "coverAlt": "Woodburned group portrait on a wooden panel framed by colorful decorative lights.",
+      "related": []
     }
   ],
   "series": [
