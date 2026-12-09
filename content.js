@@ -45,7 +45,7 @@ window.ARCHIVE = {
     },
     {
       "id": "what-do-i-want-my-skating-to-look-like",
-      "title": "What Do I Want My Skating to Look Like?",
+      "title": "Rollerblading Fashion Concept",
       "format": "Writing",
       "date": "2026-01-31",
       "topics": [
