@@ -37,7 +37,11 @@ window.ARCHIVE = {
       "cover": "media/IMG_4092.jpeg",
       "coverAlt": "The Grinch playfully covering my face at the ice rink.",
       "video": "media/grinch.mp4",
-      "related": []
+      "related": [],
+      "behindVideo": [
+        "The Grinch came to Gallagher Way to ice skate and take pictures with guests. I originally wanted a picture with him, but when I realized our skates weren't visible in the photo, I asked if we could make a video instead.",
+        "While I was working, I started thinking about how I could incorporate my actual role as a skate host into the video. I wanted to give him a situation he could naturally improvise in, which led to the idea of the Grinch refusing to leave the rink at closing time."
+      ]
     },
     {
       "id": "what-do-i-want-my-skating-to-look-like",
