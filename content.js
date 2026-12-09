@@ -13,14 +13,14 @@ window.ARCHIVE = {
       "id": "fridge-cleanout",
       "title": "Fridge Cleanout",
       "format": "Videos",
-      "date": "2026-12-09",
+      "date": "2025-11-20",
       "topics": [
         "Cooking",
         "Apartment living"
       ],
       "summary": "Making dinner in my apartment without a kitchen, using whatever I already had in my fridge and pantry.",
-      "cover": "media/fridge-cleanout.jpg",
-      "coverAlt": "Chopping colorful peppers in my apartment.",
+      "cover": "media/fridge-cleanout-thumbnail-fixed.jpg",
+      "coverAlt": "Tasting the finished meal in my apartment.",
       "video": "media/fridge-cleanout.mp4",
       "related": []
     },
