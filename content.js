@@ -76,48 +76,10 @@ window.ARCHIVE = {
           "height": 1110
         }
       },
-      "coverAlt": "Three fashion reference details: white inline skates, embroidered blue denim, and iridescent tights",
-      "coverPanels": [
-        {
-          "src": "media/rollerblading-style/statement-pieces.webp",
-          "imageWidth": 2048,
-          "imageHeight": 1143,
-          "x": 0,
-          "w": 200,
-          "crop": [
-            10,
-            65,
-            172,
-            110
-          ]
-        },
-        {
-          "src": "media/rollerblading-style/statement-pieces.webp",
-          "imageWidth": 2048,
-          "imageHeight": 1143,
-          "x": 202,
-          "w": 220,
-          "crop": [
-            200,
-            920,
-            167,
-            180
-          ]
-        },
-        {
-          "src": "media/rollerblading-style/tights-and-socks.webp",
-          "imageWidth": 2048,
-          "imageHeight": 1110,
-          "x": 424,
-          "w": 216,
-          "crop": [
-            1240,
-            683,
-            372,
-            242
-          ]
-        }
-      ]
+      "coverAlt": "Statement pieces inspiration board, numbered references 01–43",
+      "cover": "media/rollerblading-style/statement-pieces.webp",
+      "coverFit": "contain",
+      "hideArticleCover": true
     },
     {
       "id": "on-work-curiosity-and-freedom",
@@ -250,10 +212,11 @@ window.ARCHIVE = {
         "Time management"
       ],
       "summary": "An interactive year-at-a-glance calendar inspired by the Big Ass Calendar, with tools for organizing daily tasks and working toward long-term goals.",
-      "cover": "media/my-year-cover.png",
-      "coverAlt": "My Year annual calendar with illustrative example tasks and progress shading.",
+      "cover": "media/my-year-build-mode.png",
+      "coverAlt": "Original My Year Build Mode showing Big Moves and the Build Sessions scheduler",
       "page": "media/my-year.html",
-      "related": []
+      "related": [],
+      "coverFit": "contain"
     },
     {
       "id": "woodburned-family-portrait",
