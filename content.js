@@ -239,7 +239,7 @@ window.ARCHIVE = {
     },
     {
       "id": "my-year",
-      "title": "My Year",
+      "title": "Big A## Calendar",
       "format": "Projects",
       "date": "2025-12-26",
       "topics": [
