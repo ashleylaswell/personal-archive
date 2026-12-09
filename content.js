@@ -10,6 +10,21 @@ window.ARCHIVE = {
   },
   "posts": [
     {
+      "id": "closing-time",
+      "title": "Closing Time",
+      "format": "Videos",
+      "date": "2026-12-08",
+      "topics": [
+        "Skating",
+        "Chicago"
+      ],
+      "summary": "While working as a skate host at the ice rink in Gallagher Way next to the Cubs stadium, I had to deal with one last guest who didn’t want to leave.",
+      "cover": "media/IMG_4092.jpeg",
+      "coverAlt": "The Grinch playfully covering my face at the ice rink.",
+      "video": "media/grinch.mp4",
+      "related": []
+    },
+    {
       "id": "what-do-i-want-my-skating-to-look-like",
       "title": "What Do I Want My Skating to Look Like?",
       "format": "Writing",
