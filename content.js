@@ -121,7 +121,7 @@ window.ARCHIVE = {
     },
     {
       "id": "on-work-curiosity-and-freedom",
-      "title": "How Do You Choose a Life You Haven't Experienced?",
+      "title": "I Never Wanted to Be Just One Thing",
       "format": "Writing",
       "date": "2026-12-08",
       "topics": [
