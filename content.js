@@ -10,6 +10,21 @@ window.ARCHIVE = {
   },
   "posts": [
     {
+      "id": "fridge-cleanout",
+      "title": "Fridge Cleanout",
+      "format": "Videos",
+      "date": "2026-12-09",
+      "topics": [
+        "Cooking",
+        "Apartment living"
+      ],
+      "summary": "Making dinner in my apartment without a kitchen, using whatever I already had in my fridge and pantry.",
+      "cover": "media/fridge-cleanout.jpg",
+      "coverAlt": "Chopping colorful peppers in my apartment.",
+      "video": "media/fridge-cleanout.mp4",
+      "related": []
+    },
+    {
       "id": "closing-time",
       "title": "Closing Time",
       "format": "Videos",
@@ -230,6 +245,14 @@ window.ARCHIVE = {
       "description": "An ongoing exploration of movement, music, fashion and personal expression through rollerblading.",
       "ids": [
         "what-do-i-want-my-skating-to-look-like"
+      ]
+    },
+    {
+      "id": "cooking-without-a-kitchen",
+      "name": "Cooking Without a Kitchen",
+      "description": "Experiments in cooking in my apartment without a kitchen.",
+      "ids": [
+        "fridge-cleanout"
       ]
     }
   ]
